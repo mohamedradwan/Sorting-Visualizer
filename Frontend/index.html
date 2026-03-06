@@ -1,0 +1,118 @@
+<head>
+    <meta charset="UTF-8">
+</head>
+<script type="module" src="main.js"></script>
+<div class="container">
+  <link rel="stylesheet" href="style.css">
+  
+  <header class="header">
+    <h1>Sortex</h1>
+  </header>
+
+  <!-- Input Configuration Panel -->
+  <section class="config-panel">
+    <div class="input-group">
+      <label>Input Mode:</label>
+      <div class="radio-group">
+        <label><input type="radio" name="input-mode" value="generated" checked> Generated</label>
+        <label><input type="radio" name="input-mode" value="csv"> CSV Import</label>
+      </div>
+    </div>
+
+    <div id="generated-options" style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+      <div class="input-group">
+        <label for="array-size">Array Size:</label>
+        <input type="number" id="array-size" min="10" max="1000" value="50">
+      </div>
+
+      <div class="input-group">
+        <label for="array-pattern">Array Pattern:</label>
+        <select id="array-pattern">
+          <option value="random">Random</option>
+          <option value="sorted">Sorted</option>
+          <option value="inversely_sorted">Inversely Sorted</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="csv-options" style="display: none;">
+      <div class="input-group">
+        <label for="csv-file">Upload CSV:</label>
+        <input type="file" id="csv-file" accept=".csv">
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="num-runs">Number of Runs:</label>
+      <input type="number" id="num-runs" min="1" max="100" value="1">
+    </div>
+
+    <div class="input-group">
+      <label>Algorithms:</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="algorithm" value="bubble"> Bubble Sort</label>
+        <label><input type="checkbox" name="algorithm" value="quick"> Quick Sort</label>
+        <label><input type="checkbox" name="algorithm" value="merge"> Merge Sort</label>
+        <label><input type="checkbox" name="algorithm" value="insertion"> Insertion Sort</label>
+        <label><input type="checkbox" name="algorithm" value="selection"> Selection Sort</label>
+        <label><input type="checkbox" name="algorithm" value="heap"> Heap Sort</label>
+      </div>
+    </div>
+
+    <button id="run-btn" class="run-btn">Run Visualization</button>
+  </section>
+
+  
+  <main class="main-content">
+    
+   
+    <section class="visualizer-section">
+      <div class="visualizer-header">
+        <h2 id="current-algo">Visualizer</h2>
+      </div>
+
+      <div class="controls">
+        <button id="play-btn">▶ Play</button>
+        <button id="pause-btn">⏸ Pause</button>
+        <button id="reset-btn">↻ Reset</button>
+        
+        <label class="speed-control">
+          Speed:
+          <input type="range" id="speed-slider" min="0.1" max="20" value="1" step="0.1">
+          <span id="speed-value">1x</span>
+        </label>
+
+        <select id="algo-selector">
+          <option value="">Select algorithm to visualize...</option>
+        </select>
+      </div>
+      
+      
+      <div id="visualizer" class="visualizer"></div>
+    </section>
+
+    
+    <section class="metrics-section">
+      <h2>Statistics</h2>
+      <div class="table-wrapper">
+        <table id="metrics-table" class="metrics-table">
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th>Runs</th>
+              <th>Size</th>
+              <th>Mode</th>
+              <th>Avg Runtime (ms)</th>
+              <th>Comparisons</th>
+              <th>Interchanges</th>
+            </tr>
+          </thead>
+          <tbody id="metrics-body">
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
